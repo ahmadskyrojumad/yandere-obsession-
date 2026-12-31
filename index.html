@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#07070a" />
+  <title>YANDERE: OBSESSION</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Jumpscare Overlay -->
+  <div id="jumpscare-overlay" class="hidden">
+    <div class="jumpscare-face">
+      <div class="js-eyes"><span></span><span></span></div>
+      <div class="js-smile"></div>
+    </div>
+    <p id="jumpscare-text">AKHIRNYA AKU MENEMUKANMU...</p>
+  </div>
+
+  <!-- Menu & Lobby Online -->
+  <div id="start-screen" class="overlay">
+    <div class="title-box">
+      <div class="eyebrow">PSYCHOLOGICAL HORROR • CO-OP 2–4 PEMAIN</div>
+      <h1>YANDERE<span>:</span> OBSESSION</h1>
+
+      <div id="lobby-setup">
+        <div class="input-group">
+          <label for="player-name">Nama Pemain</label>
+          <input id="player-name" type="text" maxlength="16" placeholder="Contoh: Raka" value="Siswa" />
+        </div>
+
+        <div class="input-group">
+          <label for="server-url">URL Server Multiplayer (Socket.IO)</label>
+          <input id="server-url" type="url" placeholder="https://nama-server.onrender.com" />
+        </div>
+
+        <div class="lobby-actions">
+          <button id="btn-create-room" class="btn-primary" type="button">BUAT ROOM</button>
+          <div class="join-row">
+            <input id="room-code-input" type="text" maxlength="6" placeholder="KODE" />
+            <button id="btn-join-room" class="btn-secondary" type="button">GABUNG</button>
+          </div>
+        </div>
+
+        <button id="btn-solo" class="btn-ghost" type="button">EKSPLORASI SOLO (OFFLINE TEST)</button>
+        <div id="lobby-status" class="lobby-status"></div>
+      </div>
+
+      <div id="lobby-waiting" class="hidden">
+        <div class="room-code-badge">
+          KODE ROOM: <strong id="display-room-code">-----</strong>
+        </div>
+        <div id="player-list" class="player-list"></div>
+        <p class="subtitle small">
+          Misi tim: Cari 2 sekering → Nyalakan panel listrik → Buka Perpustakaan &amp; Gudang → Ambil Kunci Gerbang → Keluar!
+        </p>
+        <button id="btn-start-game" class="btn-primary" type="button">MULAI PERMAINAN</button>
+        <button id="btn-leave-room" class="btn-ghost" type="button">KELUAR ROOM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layar Ending -->
+  <div id="ending-screen" class="overlay hidden">
+    <div class="title-box">
+      <div class="eyebrow" id="ending-tag">ENDING</div>
+      <h1 id="ending-title">SELESAI</h1>
+      <p id="ending-desc" class="subtitle"></p>
+      <button id="btn-reload" class="btn-primary" type="button">KEMBALI KE LOBBY</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="vignette"></div>
+    <div id="heartbeat-flash"></div>
+    <div id="crosshair"></div>
+
+    <div id="top-bars">
+      <div class="stat-group">
+        <span class="stat-label">STAMINA</span>
+        <div class="bar-track">
+          <div id="stamina-fill" class="bar-fill"></div>
+        </div>
+      </div>
+      <div class="stat-group">
+        <span class="stat-label">SENTER <span id="battery-text">100%</span></span>
+        <div class="bar-track">
+          <div id="battery-fill" class="bar-fill battery"></div>
+        </div>
+      </div>
+      <div id="objective-box">Misi: Cari 2 Sekering (0/2)</div>
+    </div>
+
+    <div id="top-right">
+      <div id="status-badge">BERDIRI</div>
+      <div id="yuna-badge">YUNA: PATROLI</div>
+      <div id="inventory-list"></div>
+    </div>
+
+    <div id="interaction-prompt" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <!-- Kontrol Sentuh Android -->
+  <div id="touch-controls" class="hidden">
+    <div id="joystick-zone">
+      <div id="joystick-base">
+        <div id="joystick-knob"></div>
+      </div>
+    </div>
+
+    <div id="look-zone"></div>
+
+    <div id="action-buttons">
+      <button id="btn-interact" class="action-btn primary" type="button">E</button>
+      <button id="btn-flashlight" class="action-btn active" type="button">SENTER</button>
+      <button id="btn-sprint" class="action-btn" type="button">LARI</button>
+      <button id="btn-crouch" class="action-btn" type="button">JONGKOK</button>
+      <button id="btn-hide" class="action-btn" type="button">SEMBUNYI</button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
